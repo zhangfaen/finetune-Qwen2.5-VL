@@ -55,6 +55,11 @@ If you want to debug with LoRA, please refer to the following commands:
 ```bash
 ./finetune_distributed_with_LoRA.sh
 ```
+### Fine-tuning Larger Models (7B / 72B)
+Supporting bigger models requires no big change: as the maintainer answered in issue #2, just replace the model id `Qwen/Qwen2.5-VL-3B-Instruct` with `Qwen/Qwen2.5-VL-7B-Instruct` in `finetune_distributed.py`. The id is used in exactly two places there — the `Qwen2_5_VLForConditionalGeneration.from_pretrained` model load and the `AutoProcessor.from_pretrained` call — so swapping both covers it.
+
+The same replacement applies to the 72B variant (`Qwen/Qwen2.5-VL-72B-Instruct`, see its [model page](https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct)). Full fine-tuning of the larger sizes needs considerably more GPU memory than the 3B model, so the LoRA scripts above are the lighter option when memory runs short.
+
 ### Benchmark Comparison with LoRA
 We provide comprehensive benchmarks comparing full fine-tuning and LoRA approaches to help you debug and compare the best method for your use case.
 
